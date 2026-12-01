@@ -30,8 +30,8 @@
     </style>
     <style name="TextAppearance.Compat.Notification.Title.Media" parent="@style/TextAppearance.Compat.Notification.Title">
     </style>
-    <style name="Theme.VideoPlayer" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#121212</item>
+    <style name="Theme.VideoPlayer" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#020306</item>
         <item name="android:colorPrimary">#ff8800</item>
     </style>
     <style name="Widget.Compat.NotificationActionContainer" parent="">

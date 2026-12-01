@@ -231,39 +231,17 @@ private fun loadVideosInternal(
     onRefreshing: (Boolean) -> Unit,
     onBanner: (Boolean) -> Unit
 ): Job = coroutineScope.launch {
-    val loadJob = currentCoroutineContext()[Job]
-    val mainHandler = Handler(Looper.getMainLooper())
-    onRefreshing(true)
-    onBanner(true)
-    onStatus("Инициализация поиска видеофайлов...")
-
     try {
         val list = withContext(Dispatchers.IO) {
-            MediaStoreHelper.getVideos(context) { path ->
-                // MediaStore scanning runs on IO; never mutate Compose state from that thread.
-                if (loadJob?.isActive == true) {
-                    mainHandler.post {
-                        if (loadJob.isActive) onStatus(path)
-                    }
-                }
-            }
+            MediaStoreHelper.getVideos(context)
         }
         currentCoroutineContext().ensureActive()
         onVideosLoaded(list)
-        onStatus("Найдено: ${list.size} видеофайлов")
-        delay(1500)
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
         Log.e("VideoLibraryScreen", "Failed to load videos", e)
         onVideosLoaded(emptyList())
-        onStatus("Ошибка сканирования медиа")
-    } finally {
-        // A cancelled older request must not hide the progress of a newer request.
-        if (currentCoroutineContext().isActive) {
-            onRefreshing(false)
-            onBanner(false)
-        }
     }
 }
 

@@ -18,6 +18,7 @@ import android.util.Base64
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -33,6 +34,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.videoplayer.archive.ArchiveFileUtils
 import com.example.videoplayer.archive.ArchiveSource
 import com.example.videoplayer.model.AudioItem
@@ -166,6 +170,7 @@ fun ExactHtmlVideoLibraryView(
                         sentThumbs.remove(uriStr)
                     }
                 }
+                kotlinx.coroutines.delay(16L)
             }
         }
     }
@@ -389,6 +394,31 @@ fun ExactHtmlVideoLibraryView(
         }
     }
 
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, webViewRef) {
+        val observer = LifecycleEventObserver { _, event ->
+            val wv = webViewRef ?: return@LifecycleEventObserver
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> {
+                    wv.onResume()
+                    wv.resumeTimers()
+                    wv.post {
+                        wv.evaluateJavascript("if (typeof syncUnitScale === 'function') syncUnitScale();", null)
+                        wv.invalidate()
+                    }
+                }
+                Lifecycle.Event.ON_PAUSE -> {
+                    wv.onPause()
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     DisposableEffect(backDispatcher, webViewRef) {
         val callback = object : OnBackPressedCallback(true) {
@@ -428,15 +458,28 @@ fun ExactHtmlVideoLibraryView(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
-                    setLayerType(View.LAYER_TYPE_HARDWARE, null)
+                    overScrollMode = View.OVER_SCROLL_NEVER
+                    isVerticalScrollBarEnabled = false
+                    isHorizontalScrollBarEnabled = false
+                    isFocusable = true
+                    isFocusableInTouchMode = true
                     setBackgroundColor(android.graphics.Color.parseColor("#020306"))
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.allowFileAccess = true
                     settings.allowContentAccess = true
                     settings.cacheMode = WebSettings.LOAD_NO_CACHE
-                    settings.useWideViewPort = true
+                    settings.useWideViewPort = false
                     settings.loadWithOverviewMode = false
+                    settings.setSupportZoom(false)
+                    settings.builtInZoomControls = false
+                    settings.displayZoomControls = false
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        isForceDarkAllowed = false
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        settings.isAlgorithmicDarkeningAllowed = false
+                    }
 
                     webChromeClient = object : android.webkit.WebChromeClient() {
                         override fun onJsConfirm(
@@ -456,10 +499,22 @@ fun ExactHtmlVideoLibraryView(
                     }
 
                     webViewClient = object : WebViewClient() {
+                        override fun onPageCommitVisible(view: WebView?, url: String?) {
+                            super.onPageCommitVisible(view, url)
+                            view?.post {
+                                view.evaluateJavascript("if (typeof syncUnitScale === 'function') syncUnitScale();", null)
+                                view.invalidate()
+                            }
+                        }
+
                         override fun onPageFinished(view: WebView?, url: String?) {
                             super.onPageFinished(view, url)
                             view?.let {
                                 isPageReady = true
+                                it.post {
+                                    it.evaluateJavascript("if (typeof syncUnitScale === 'function') syncUnitScale();", null)
+                                    it.invalidate()
+                                }
                                 if (initialSyncDone.compareAndSet(false, true)) {
                                     sentThumbs.clear()
                                     syncAllData(it)
@@ -471,6 +526,18 @@ fun ExactHtmlVideoLibraryView(
                                     )
                                 }
                             }
+                        }
+
+                        override fun onRenderProcessGone(
+                            view: WebView?,
+                            detail: RenderProcessGoneDetail?
+                        ): Boolean {
+                            view?.post {
+                                initialSyncDone.set(false)
+                                sentThumbs.clear()
+                                view.loadUrl("file:///android_asset/player_ui.html")
+                            }
+                            return true
                         }
                     }
 
@@ -1500,8 +1567,8 @@ fun ExactHtmlVideoLibraryView(
                     }
 
                     addJavascriptInterface(bridge, "AndroidBridge")
-                    loadUrl("file:///android_asset/player_ui.html")
                     webViewRef = this
+                    loadUrl("file:///android_asset/player_ui.html")
                 }
             },
             update = {},

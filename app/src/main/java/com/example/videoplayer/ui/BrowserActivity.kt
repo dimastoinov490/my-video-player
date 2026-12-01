@@ -980,9 +980,14 @@ fun configureFullChromiumSettings(webView: WebView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             safeBrowsingEnabled = true
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            isAlgorithmicDarkeningAllowed = false
+        }
     }
-    // Аппаратное ускорение рендеринга (как в чистом Chrome)
-    webView.setLayerType(WebView.LAYER_TYPE_HARDWARE, null)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        webView.isForceDarkAllowed = false
+    }
+    webView.overScrollMode = View.OVER_SCROLL_NEVER
 }
 
 @Suppress("DEPRECATION")

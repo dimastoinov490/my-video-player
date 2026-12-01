@@ -46,13 +46,8 @@ object VlcEngineConfigurator {
             // Применяем выбранный графический/декодерный движок
             when (engineMode) {
                 AppPreferences.RenderEngine.AUTO -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isVulkanSupported) {
-                        add("--avcodec-hw=any")
-                        add("--vout=android-display")
-                    } else {
-                        add("--avcodec-hw=any")
-                        add("--vout=gles2")
-                    }
+                    add("--avcodec-hw=any")
+                    add("--vout=android-display")
                 }
                 AppPreferences.RenderEngine.VULKAN -> {
                     add("--avcodec-hw=any")

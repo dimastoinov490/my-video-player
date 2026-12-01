@@ -18,6 +18,7 @@ import android.util.Rational
 import android.util.Log
 import android.view.SurfaceHolder
 import android.view.SurfaceView
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
 import android.widget.VideoView
@@ -756,6 +757,10 @@ fun PlayerScreen(
                 AndroidView(
                     factory = { ctx ->
                         SurfaceView(ctx).apply {
+                            layoutParams = ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT
+                            )
                             holder.addCallback(object : SurfaceHolder.Callback {
                                 override fun surfaceCreated(holder: SurfaceHolder) {
                                     try {
@@ -815,6 +820,10 @@ fun PlayerScreen(
                 AndroidView(
                     factory = { ctx ->
                         VideoView(ctx).apply {
+                            layoutParams = ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT
+                            )
                             nativeVideoView = this
                             val targetUriStr = activeArchiveStreamUrl ?: videoUri
                             val uri = when {
