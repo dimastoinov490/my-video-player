@@ -230,7 +230,7 @@ object LocalHttpShareServer {
         stop()
 
         loadDevicesIfNeeded(context)
-        com.example.videoplayer.player.LinuxInstaller.ensureWebFilesSeeded(context)
+        ensureWebFilesSeeded(context)
 
         // Do not launch the system-wide "all files" access settings from a server start.
         // Storage access should be granted explicitly by the user through scoped media/SAF flows.
@@ -4658,5 +4658,33 @@ object LocalHttpShareServer {
         } catch (_: Throwable) {}
 
         return "127.0.0.1"
+    }
+
+    private fun ensureWebFilesSeeded(context: Context) {
+        val webDir = File(context.filesDir, "web")
+        if (!webDir.exists()) webDir.mkdirs()
+
+        val webAssets = listOf(
+            "web/index.html",
+            "web/login.html",
+            "web/nexora_media/index.html",
+            "web/nexora_media/style.css",
+            "web/nexora_media/stage.css",
+            "web/nexora_media/app.js"
+        )
+        for (assetPath in webAssets) {
+            val target = File(context.filesDir, assetPath)
+            if (!target.exists()) {
+                try {
+                    target.parentFile?.mkdirs()
+                    context.assets.open(assetPath).use { input ->
+                        FileOutputStream(target).use { output ->
+                            input.copyTo(output)
+                        }
+                    }
+                } catch (_: Exception) {
+                }
+            }
+        }
     }
 }

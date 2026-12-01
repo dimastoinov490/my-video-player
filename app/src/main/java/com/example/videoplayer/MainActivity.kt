@@ -282,14 +282,14 @@ class MainActivity : FragmentActivity() {
                                             ) { /* consume clicks inside dialog */ },
                                         shape = RoundedCornerShape(22.dp),
                                         color = Color.Transparent,
-                                        border = BorderStroke(1.5.dp, Color(0x59826EC8)),
+                                        border = BorderStroke(1.5.dp, Color(0x22FFFFFF)),
                                         shadowElevation = 24.dp
                                     ) {
                                         Column(
                                             modifier = Modifier
                                                 .background(
                                                     Brush.verticalGradient(
-                                                        listOf(Color(0xFF14121C), Color(0xFF0D0B14))
+                                                        listOf(Color(0xFF0D0F14), Color(0xFF080A0E))
                                                     )
                                                 )
                                                 .padding(22.dp),
@@ -305,7 +305,7 @@ class MainActivity : FragmentActivity() {
                                                         .clip(CircleShape)
                                                         .background(
                                                             Brush.linearGradient(
-                                                                listOf(Color(0xFF5A3010), Color(0xFF3A1C0C))
+                                                                listOf(Color(0xFF2C1708), Color(0xFF180C04))
                                                             )
                                                         ),
                                                     contentAlignment = Alignment.Center
@@ -313,7 +313,7 @@ class MainActivity : FragmentActivity() {
                                                     Icon(
                                                         imageVector = Icons.Default.Link,
                                                         contentDescription = null,
-                                                        tint = Color(0xFFFFA31A),
+                                                        tint = Color(0xFFFF7A00),
                                                         modifier = Modifier.size(22.dp)
                                                     )
                                                 }
@@ -327,24 +327,24 @@ class MainActivity : FragmentActivity() {
 
                                             Text(
                                                 "Введите HTTP(S), HLS или RTSP URL потока:",
-                                                color = Color(0xFF8D8AA8),
+                                                color = Color(0xFF8A90A0),
                                                 fontSize = 13.sp
                                             )
 
                                             OutlinedTextField(
                                                 value = urlInput,
                                                 onValueChange = { urlInput = it },
-                                                placeholder = { Text("https://example.com/stream.m3u8", color = Color(0xFF8D8AA8)) },
+                                                placeholder = { Text("https://example.com/stream.m3u8", color = Color(0xFF8A90A0)) },
                                                 singleLine = true,
                                                 shape = RoundedCornerShape(14.dp),
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .testTag("custom_url_input"),
                                                 colors = OutlinedTextFieldDefaults.colors(
-                                                    focusedBorderColor = Color(0xFFFF9A1A),
-                                                    unfocusedBorderColor = Color(0x616E5FBE),
-                                                    focusedContainerColor = Color(0xFF0B0914),
-                                                    unfocusedContainerColor = Color(0xFF0B0914),
+                                                    focusedBorderColor = Color(0xFFFF7A00),
+                                                    unfocusedBorderColor = Color(0x22FFFFFF),
+                                                    focusedContainerColor = Color(0xFF080A0E),
+                                                    unfocusedContainerColor = Color(0xFF080A0E),
                                                     focusedTextColor = Color.White,
                                                     unfocusedTextColor = Color.White
                                                 )
@@ -358,8 +358,8 @@ class MainActivity : FragmentActivity() {
                                                 Button(
                                                     onClick = { showCustomUrlDialog = false },
                                                     colors = ButtonDefaults.buttonColors(
-                                                        containerColor = Color(0xFF2C2A48),
-                                                        contentColor = Color(0xFFC9C7E0)
+                                                        containerColor = Color(0xFF151922),
+                                                        contentColor = Color(0xFFECEEF2)
                                                     ),
                                                     shape = RoundedCornerShape(18.dp),
                                                     modifier = Modifier
@@ -377,15 +377,15 @@ class MainActivity : FragmentActivity() {
                                                         }
                                                     },
                                                     colors = ButtonDefaults.buttonColors(
-                                                        containerColor = Color(0xFFFFA31A),
-                                                        contentColor = Color(0xFF3A1A00)
+                                                        containerColor = Color(0xFFFF7A00),
+                                                        contentColor = Color(0xFF1A0A00)
                                                     ),
                                                     shape = RoundedCornerShape(18.dp),
                                                     modifier = Modifier
                                                         .heightIn(min = 48.dp)
                                                         .testTag("custom_url_play")
                                                 ) {
-                                                    Text("Играть", color = Color(0xFF3A1A00), fontWeight = FontWeight.Bold)
+                                                    Text("Играть", color = Color(0xFF1A0A00), fontWeight = FontWeight.Bold)
                                                 }
                                             }
                                         }

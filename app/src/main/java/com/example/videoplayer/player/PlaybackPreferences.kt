@@ -179,7 +179,7 @@ object PlaybackPreferences {
 
     fun getAccentHex(context: Context): String =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .getString(KEY_ACCENT_HEX, "#FF9A1A") ?: "#FF9A1A"
+            .getString(KEY_ACCENT_HEX, "#FF7A00") ?: "#FF7A00"
 
     fun setAccentHex(context: Context, hex: String) {
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)

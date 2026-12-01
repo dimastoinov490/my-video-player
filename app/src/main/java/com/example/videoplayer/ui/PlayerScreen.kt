@@ -668,7 +668,7 @@ fun PlayerScreen(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF030208))
+            .background(Color(0xFF020306))
             .pointerInput(isControlsLocked) {
                 detectTapGestures(
                     onTap = {
@@ -879,7 +879,7 @@ fun PlayerScreen(
             }
         }
 
-        // Floating feedback badge (Obsidian Info Toast style)
+        // Floating feedback badge
         infoFeedbackText?.let { info ->
             Surface(
                 modifier = Modifier
@@ -887,8 +887,8 @@ fun PlayerScreen(
                     .statusBarsPadding()
                     .padding(top = (80f * uVal).dp.coerceAtLeast(20.dp)),
                 shape = RoundedCornerShape(22.dp),
-                color = Color(0xF00B1A4A),
-                border = BorderStroke(1.5.dp, Color(0x886E64DC)),
+                color = Color(0xF00D0F14),
+                border = BorderStroke(1.5.dp, Color(0x88FF7A00)),
                 shadowElevation = 10.dp
             ) {
                 Row(
@@ -900,10 +900,10 @@ fun PlayerScreen(
                         modifier = Modifier
                             .size(18.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF3E7BFF)),
+                            .background(Color(0xFFFF7A00)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("i", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("i", color = Color(0xFF1A0A00), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                     Text(
                         text = info,
@@ -915,7 +915,7 @@ fun PlayerScreen(
             }
         }
 
-        // 2. DEDICATED FULL-SCREEN AUDIO PLAYER (Artboard 4) OR VIDEO OVERLAY CONTROLS
+        // 2. DEDICATED FULL-SCREEN AUDIO PLAYER OR VIDEO OVERLAY CONTROLS
         if (isAudioMode && !isInPipMode) {
             AudioPlayerOverlay(
                 title = resolvedTitle,
@@ -980,9 +980,9 @@ fun PlayerScreen(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xBF05030A),
-                                Color(0x3D030208),
-                                Color(0xCC05030A)
+                                Color(0xBF020306),
+                                Color(0x3D020306),
+                                Color(0xCC020306)
                             )
                         )
                     )
@@ -1039,7 +1039,7 @@ fun PlayerScreen(
                     // Brand "Nexora" with fiery orange 'N'
                     Text(
                         text = buildAnnotatedString {
-                            withStyle(SpanStyle(color = Color(0xFFFF9A1A), fontWeight = FontWeight.Bold)) {
+                            withStyle(SpanStyle(color = Color(0xFFFF7A00), fontWeight = FontWeight.Bold)) {
                                 append("N")
                             }
                             withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.SemiBold)) {
@@ -1055,7 +1055,7 @@ fun PlayerScreen(
                     // Video file title
                     Text(
                         text = resolvedTitle,
-                        color = Color(0xFFE4E2F0),
+                        color = Color(0xFFECEEF2),
                         fontSize = (26f * uVal).coerceIn(13f, 18f).sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
@@ -1116,11 +1116,11 @@ fun PlayerScreen(
                         DropdownMenu(
                             expanded = showTopOverflowMenu,
                             onDismissRequest = { showTopOverflowMenu = false },
-                            modifier = Modifier.background(Color(0xFF14121C))
+                            modifier = Modifier.background(Color(0xFF0D0F14))
                         ) {
                             DropdownMenuItem(
                                 text = { Text("Информация о видео", color = Color.White) },
-                                leadingIcon = { Icon(Icons.Default.Info, null, tint = Color(0xFFFF9A1A)) },
+                                leadingIcon = { Icon(Icons.Default.Info, null, tint = Color(0xFFFF7A00)) },
                                 onClick = {
                                     showTopOverflowMenu = false
                                     infoFeedbackText = "Формат: ${activeMediaUri.substringAfterLast('.')} • Длительность: ${formatTime(totalDurationMs)}"
@@ -1128,7 +1128,7 @@ fun PlayerScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text("Эквалайзер", color = Color.White) },
-                                leadingIcon = { Icon(Icons.Default.Tune, null, tint = Color(0xFFFF9A1A)) },
+                                leadingIcon = { Icon(Icons.Default.Tune, null, tint = Color(0xFFFF7A00)) },
                                 onClick = {
                                     showTopOverflowMenu = false
                                     showEqualizerDialog = true
@@ -1136,7 +1136,7 @@ fun PlayerScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text("Заблокировать экран", color = Color.White) },
-                                leadingIcon = { Icon(Icons.Default.Lock, null, tint = Color(0xFFFFA31A)) },
+                                leadingIcon = { Icon(Icons.Default.Lock, null, tint = Color(0xFFFF7A00)) },
                                 onClick = {
                                     showTopOverflowMenu = false
                                     isControlsLocked = true
@@ -1144,13 +1144,13 @@ fun PlayerScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Сбросить UI к Обсидиан-Неону", color = Color(0xFFFF9A1A)) },
-                                leadingIcon = { Icon(Icons.Default.Refresh, null, tint = Color(0xFFFF6A00)) },
+                                text = { Text("Сбросить оформление к оригиналу", color = Color(0xFFFF7A00)) },
+                                leadingIcon = { Icon(Icons.Default.Refresh, null, tint = Color(0xFFFF7A00)) },
                                 onClick = {
                                     showTopOverflowMenu = false
                                     ThemeManager.resetToOriginalNeon(context)
-                                    ThemeConfigManager.applyConfig(DynamicPlayerConfig.obsidianOrangePreset(), context)
-                                    infoFeedbackText = "Применен стиль Nexora Обсидиан Оранж"
+                                    ThemeConfigManager.applyConfig(DynamicPlayerConfig.neonOrangePreset(), context)
+                                    infoFeedbackText = "Применен классический стиль Nexora"
                                 }
                             )
                         }
@@ -1278,7 +1278,7 @@ fun PlayerScreen(
                             )
                             Text(
                                 text = formatTime(totalDurationMs),
-                                color = Color(0xFFA9A7C4),
+                                color = Color(0xFF8A90A0),
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.Medium,
                                 fontFamily = FontFamily.Monospace
@@ -1291,7 +1291,7 @@ fun PlayerScreen(
                         } else 0f
 
                         val seekTrackBrush = Brush.horizontalGradient(
-                            colors = listOf(Color(0xFFFF9A1A), Color(0xFFFF6A00))
+                            colors = listOf(Color(0xFFFF9A1A), Color(0xFFFF7A00))
                         )
 
                         Box(
@@ -1411,7 +1411,7 @@ fun PlayerScreen(
                                 modifier = Modifier
                                     .defaultMinSize(minWidth = 54.dp, minHeight = 40.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(Color(0xB80F0C1A))
+                                    .background(Color(0xB80D0F14))
                                     .border(1.dp, Color(0x24FFFFFF), RoundedCornerShape(12.dp))
                                     .clickable { showSpeedMenu = true }
                                     .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -1420,7 +1420,7 @@ fun PlayerScreen(
                             ) {
                                 Text(
                                     text = "${currentSpeed}x",
-                                    color = if (currentSpeed != 1.0f) Color(0xFFFF9A1A) else Color.White,
+                                    color = if (currentSpeed != 1.0f) Color(0xFFFF7A00) else Color.White,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -1481,24 +1481,24 @@ fun PlayerScreen(
                         ) {
                             Text(
                                 "Экран заблокирован от касаний",
-                                color = Color(0xFFE4E2F0),
+                                color = Color(0xFFECEEF2),
                                 fontSize = 13.sp,
                                 fontFamily = FontFamily.Monospace
                             )
                             Button(
                                 onClick = { isControlsLocked = false },
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFFFF9A1A),
-                                    contentColor = Color(0xFF3A1A00)
+                                    containerColor = Color(0xFFFF7A00),
+                                    contentColor = Color(0xFF1A0A00)
                                 ),
                                 shape = RoundedCornerShape(14.dp),
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .testTag("player_unlock_button")
                             ) {
-                                Icon(Icons.Default.LockOpen, null, tint = Color(0xFF3A1A00), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.LockOpen, null, tint = Color(0xFF1A0A00), modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Разблокировать", color = Color(0xFF3A1A00), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text("Разблокировать", color = Color(0xFF1A0A00), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             }
                         }
                     }
@@ -1506,13 +1506,13 @@ fun PlayerScreen(
             }
         }
 
-        // Styled Speed Selector Dialog (Obsidian-Violet & Warm Orange highlight)
+        // Styled Speed Selector Dialog (Classic Dark & Orange highlight)
         if (showSpeedMenu) {
             Dialog(onDismissRequest = { showSpeedMenu = false }) {
                 Surface(
                     shape = RoundedCornerShape(22.dp),
                     color = Color.Transparent,
-                    border = BorderStroke(1.5.dp, Color(0x809664AA)),
+                    border = BorderStroke(1.5.dp, Color(0x55FF7A00)),
                     shadowElevation = 24.dp,
                     modifier = Modifier.widthIn(min = 240.dp, max = 320.dp)
                 ) {
@@ -1520,7 +1520,7 @@ fun PlayerScreen(
                         modifier = Modifier
                             .background(
                                 Brush.verticalGradient(
-                                    listOf(Color(0xFF0F0C18), Color(0xFF050309))
+                                    listOf(Color(0xFF0D0F14), Color(0xFF020306))
                                 )
                             )
                             .padding(16.dp),
@@ -1601,7 +1601,7 @@ fun PlayerScreen(
                                         .clip(CircleShape)
                                         .background(
                                             if (isSelected) {
-                                                Brush.linearGradient(listOf(Color(0xFFFF9A1A), Color(0xFFE86400)))
+                                                Brush.linearGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF7A00)))
                                             } else {
                                                 Brush.linearGradient(listOf(Color(0x14FFFFFF), Color(0x14FFFFFF)))
                                             }
@@ -1611,7 +1611,7 @@ fun PlayerScreen(
                                     Icon(
                                         imageVector = if (isSelected) Icons.Default.Check else Icons.Default.Speed,
                                         contentDescription = null,
-                                        tint = if (isSelected) Color.White else Color(0xFF8D8AA8),
+                                        tint = if (isSelected) Color.White else Color(0xFF8A90A0),
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -1694,7 +1694,7 @@ fun PlayerScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
                             "Выберите Chromecast или телевизор с Google Cast:",
-                            color = Color(0xFFE4E2F0),
+                            color = Color(0xFFECEEF2),
                             fontSize = 13.sp
                         )
                         AndroidView(
@@ -1709,7 +1709,7 @@ fun PlayerScreen(
                             },
                             modifier = Modifier.size(52.dp)
                         )
-                        Text(castStatusText, color = Color(0xFF8D8AA8), fontSize = 12.sp)
+                        Text(castStatusText, color = Color(0xFF8A90A0), fontSize = 12.sp)
                         Button(
                             onClick = {
                                 when (castManager.castVideo(videoUri, resolvedTitle) { success ->
@@ -1726,8 +1726,8 @@ fun PlayerScreen(
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFFFF9A1A),
-                                contentColor = Color(0xFF3A1A00)
+                                containerColor = Color(0xFFFF7A00),
+                                contentColor = Color(0xFF1A0A00)
                             ),
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth()
@@ -1738,10 +1738,10 @@ fun PlayerScreen(
                 },
                 confirmButton = {
                     TextButton(onClick = { showCastDialog = false }) {
-                        Text("Закрыть", color = Color(0xFFFF9A1A), fontWeight = FontWeight.SemiBold)
+                        Text("Закрыть", color = Color(0xFFFF7A00), fontWeight = FontWeight.SemiBold)
                     }
                 },
-                containerColor = Color(0xFF14121C),
+                containerColor = Color(0xFF0D0F14),
                 shape = RoundedCornerShape(22.dp)
             )
         }
@@ -1750,7 +1750,7 @@ fun PlayerScreen(
         if (showMoreBottomSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showMoreBottomSheet = false },
-                containerColor = Color(0xFF0D0B14),
+                containerColor = Color(0xFF080A0E),
                 scrimColor = Color.Black.copy(alpha = 0.65f)
             ) {
                 Column(
@@ -1780,8 +1780,8 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Начать сначала", color = Color(0xFFE4E2F0), fontSize = 14.sp)
-                        Icon(Icons.Default.Replay, contentDescription = null, tint = Color(0xFFFF9A1A))
+                        Text("Начать сначала", color = Color(0xFFECEEF2), fontSize = 14.sp)
+                        Icon(Icons.Default.Replay, contentDescription = null, tint = Color(0xFFFF7A00))
                     }
 
                     // Lock screen option
@@ -1798,8 +1798,8 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Блокировка касаний", color = Color(0xFFE4E2F0), fontSize = 14.sp)
-                        Icon(Icons.Default.Lock, contentDescription = null, tint = Color(0xFFFF9A1A))
+                        Text("Блокировка касаний", color = Color(0xFFECEEF2), fontSize = 14.sp)
+                        Icon(Icons.Default.Lock, contentDescription = null, tint = Color(0xFFFF7A00))
                     }
 
                     // Speed selector
@@ -1808,7 +1808,7 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Скорость: ${currentSpeed}x", color = Color(0xFFE4E2F0), fontSize = 14.sp)
+                        Text("Скорость: ${currentSpeed}x", color = Color(0xFFECEEF2), fontSize = 14.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             listOf(0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { spd ->
                                 FilterChip(
@@ -1839,9 +1839,9 @@ fun PlayerScreen(
                                     },
                                     label = { Text("${spd}x", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = Color(0xFFFF9A1A),
-                                        selectedLabelColor = Color(0xFF3A1A00),
-                                        labelColor = Color(0xFFA9A7C4)
+                                        selectedContainerColor = Color(0xFFFF7A00),
+                                        selectedLabelColor = Color(0xFF1A0A00),
+                                        labelColor = Color(0xFF8A90A0)
                                     )
                                 )
                             }
@@ -1861,8 +1861,8 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Эквалайзер", color = Color(0xFFE4E2F0), fontSize = 14.sp)
-                        Icon(Icons.Default.Tune, contentDescription = null, tint = Color(0xFFFF9A1A))
+                        Text("Эквалайзер", color = Color(0xFFECEEF2), fontSize = 14.sp)
+                        Icon(Icons.Default.Tune, contentDescription = null, tint = Color(0xFFFF7A00))
                     }
 
                     // Picture-in-picture option
@@ -1890,8 +1890,8 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Картинка в картинке", color = Color(0xFFE4E2F0), fontSize = 14.sp)
-                        Icon(Icons.Default.PictureInPictureAlt, contentDescription = null, tint = Color(0xFFFF9A1A))
+                        Text("Картинка в картинке", color = Color(0xFFECEEF2), fontSize = 14.sp)
+                        Icon(Icons.Default.PictureInPictureAlt, contentDescription = null, tint = Color(0xFFFF7A00))
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -1927,7 +1927,7 @@ fun PlayerScreen(
 }
 
 /* =========================================================================
-   NEXORA OBSIDIAN-VIOLET & NEON ORANGE VECTOR CANVASES
+   NEXORA CLASSIC DARK & ORANGE VECTOR CANVASES
    ========================================================================= */
 
 @Composable
@@ -2041,7 +2041,7 @@ private fun SubtitlesIconCanvas(uVal: Float) {
         val sX = size.width / 52f
         val sY = size.height / 46f
         val gSub = Brush.linearGradient(
-            colors = listOf(Color.White, Color(0xFFE4E2F0)),
+            colors = listOf(Color.White, Color(0xFFECEEF2)),
             start = Offset.Zero,
             end = Offset(size.width, size.height)
         )
@@ -2072,13 +2072,13 @@ private fun RepeatIconCanvas(uVal: Float, isActive: Boolean) {
         val sY = size.height / 46f
         val gRepeat = if (isActive) {
             Brush.linearGradient(
-                colors = listOf(Color(0xFFFFC01A), Color(0xFFFF6A00)),
+                colors = listOf(Color(0xFFFFC01A), Color(0xFFFF7A00)),
                 start = Offset.Zero,
                 end = Offset(size.width, size.height)
             )
         } else {
             Brush.linearGradient(
-                colors = listOf(Color.White, Color(0xFFC9C7E0)),
+                colors = listOf(Color.White, Color(0xFF8A90A0)),
                 start = Offset.Zero,
                 end = Offset(size.width, size.height)
             )
@@ -2124,7 +2124,7 @@ private fun PipIconCanvas(uVal: Float) {
         val sX = size.width / 56f
         val sY = size.height / 46f
         val gFit = Brush.linearGradient(
-            colors = listOf(Color.White, Color(0xFFE4E2F0)),
+            colors = listOf(Color.White, Color(0xFFECEEF2)),
             start = Offset.Zero,
             end = Offset(size.width, size.height)
         )
@@ -2201,7 +2201,7 @@ private fun formatTime(ms: Long): String {
 }
 
 /* =========================================================================
-   GLASS OBSIDIAN BRIGHTNESS & VOLUME GAUGES (nexora_2 mockup)
+   BRIGHTNESS & VOLUME GAUGES
    ========================================================================= */
 
 @Composable
@@ -2222,7 +2222,7 @@ private fun BrightnessGauge(
             modifier = Modifier
                 .width(46.dp)
                 .clip(RoundedCornerShape(23.dp))
-                .background(Color(0x9E0A0814))
+                .background(Color(0x9E0D0F14))
                 .border(1.dp, Color(0x1AFFFFFF), RoundedCornerShape(23.dp))
                 .padding(vertical = 12.dp, horizontal = 6.dp)
         ) {
@@ -2265,7 +2265,7 @@ private fun VolumeGauge(
             modifier = Modifier
                 .width(46.dp)
                 .clip(RoundedCornerShape(23.dp))
-                .background(Color(0x9E0A0814))
+                .background(Color(0x9E0D0F14))
                 .border(1.dp, Color(0x1AFFFFFF), RoundedCornerShape(23.dp))
                 .padding(vertical = 12.dp, horizontal = 6.dp)
         ) {
@@ -2316,7 +2316,7 @@ private fun VerticalBarCanvas(fraction: Float) {
                 drawRect(
                     brush = Brush.verticalGradient(
                         0.0f to Color(0xFFFF9A1A),
-                        1.0f to Color(0xFFFF5200)
+                        1.0f to Color(0xFFFF7A00)
                     ),
                     topLeft = Offset(trackLeft, size.height - fillH),
                     size = Size(trackW, fillH)

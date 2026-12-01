@@ -74,7 +74,7 @@ fun PlaylistsView(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF030208))
+            .background(Color(0xFF020306))
     ) {
         // Header with Create button
         Row(
@@ -93,7 +93,7 @@ fun PlaylistsView(
                 )
                 Text(
                     "Всего: ${playlists.size}",
-                    color = Color(0xFF8D8AA8),
+                    color = Color(0xFF8A90A0),
                     fontSize = 12.sp
                 )
             }
@@ -101,8 +101,8 @@ fun PlaylistsView(
             Button(
                 onClick = { showCreateDialog = true },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFFF9A1A),
-                    contentColor = Color(0xFF3A1A00)
+                    containerColor = Color(0xFFFF7A00),
+                    contentColor = Color(0xFF1A0A00)
                 ),
                 shape = RoundedCornerShape(20.dp),
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
@@ -113,20 +113,19 @@ fun PlaylistsView(
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = null,
-                    tint = Color(0xFF3A1A00),
+                    tint = Color(0xFF1A0A00),
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     "Создать",
-                    color = Color(0xFF3A1A00),
+                    color = Color(0xFF1A0A00),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
         }
 
-        // Artboard 6: 2x2 Colored Gradient Cards Grid
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             modifier = Modifier
@@ -141,29 +140,29 @@ fun PlaylistsView(
                 val typeLower = pl.iconType.lowercase()
                 val (gradColors, iconVec, iconTint) = when {
                     typeLower == "favorites" || nameLower.contains("избран") -> Triple(
-                        listOf(Color(0xFF3D2A2E), Color(0xFF1C1218)),
+                        listOf(Color(0xFF2C1708), Color(0xFF120A04)),
                         Icons.Default.Star,
-                        Color(0xFFFFA81F)
+                        Color(0xFFFF7A00)
                     )
                     typeLower == "recent" || nameLower.contains("недавн") -> Triple(
-                        listOf(Color(0xFF152A66), Color(0xFF0B1233)),
+                        listOf(Color(0xFF151922), Color(0xFF080A0E)),
                         Icons.Default.History,
-                        Color(0xFF2F8CF5)
+                        Color(0xFFFFAA00)
                     )
                     typeLower == "movie" || nameLower.contains("фильм") || nameLower.contains("настроен") -> Triple(
-                        listOf(Color(0xFF3A1FB0), Color(0xFF120A3C)),
-                        Icons.Default.GraphicEq,
-                        Color(0xFFB86BFF)
+                        listOf(Color(0xFF231309), Color(0xFF0D0F14)),
+                        Icons.Default.Movie,
+                        Color(0xFFFF7A00)
                     )
                     typeLower == "music" || nameLower.contains("клип") || nameLower.contains("роман") -> Triple(
-                        listOf(Color(0xFF5A2248), Color(0xFF2A1020)),
+                        listOf(Color(0xFF241016), Color(0xFF0D0F14)),
                         Icons.Default.Favorite,
-                        Color(0xFFFF4D63)
+                        Color(0xFFF48A92)
                     )
                     else -> Triple(
-                        listOf(Color(0xFF1A162D), Color(0xFF0D0B1A)),
+                        listOf(Color(0xFF0D0F14), Color(0xFF080A0E)),
                         Icons.Default.PlaylistPlay,
-                        Color(0xFFFF9A1A)
+                        Color(0xFFFF7A00)
                     )
                 }
 

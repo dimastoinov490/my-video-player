@@ -25,7 +25,6 @@ android {
         versionCode = runNumber
         versionName = "1.0.$runNumber"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "GEMINI_API_KEY", "\"\"")
 
         // Package native libraries only for the two requested ARM ABIs.
         ndk {
@@ -95,7 +94,7 @@ android {
 
     packaging {
         jniLibs {
-            // PRoot and its loader must be real executable files in nativeLibraryDir.
+            // Keep legacy packaging for bundled native extraction libraries.
             useLegacyPackaging = true
             pickFirsts += listOf(
                 "lib/*/lib7-Zip-JBinding.so",
@@ -137,7 +136,7 @@ dependencies {
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("androidx.fragment:fragment-ktx:1.6.2")
     implementation("com.google.zxing:core:3.5.3")
-    implementation("androidx.palette:palette-ktx:1.0.0")
+    // implementation("androidx.palette:palette-ktx:1.0.0") // unused after removing AI theme extractor
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")

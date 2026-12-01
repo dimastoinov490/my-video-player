@@ -25,8 +25,8 @@ import com.example.videoplayer.ui.theme.*
 import java.io.File
 import java.util.Locale
 
-val ExplorerAmber = Color(0xFFFF9A1A)
-val ExplorerAmberLight = Color(0xFFFFC01A)
+val ExplorerAmber = Color(0xFFFF7A00)
+val ExplorerAmberLight = Color(0xFFFFAA00)
 val ExplorerCardBg = SurfaceCardColor
 val ExplorerBorder = ObsidianBorder
 
@@ -190,7 +190,7 @@ fun FileExplorerView(
                                 .background(
                                     if (item.isDirectory) Color(0xFF3A1C0C)
                                     else if (item.isVideo) Color(0xFF4A2410)
-                                    else Color(0xFF1E1C30)
+                                    else Color(0xFF151922)
                                 ),
                             contentAlignment = Alignment.Center
                         ) {

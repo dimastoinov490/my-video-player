@@ -42,12 +42,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
 
-private val BgDark = Color(0xFF030208)
-private val CardDark = Color(0xFF14121C)
-private val CardBorder = Color(0x616E5FBE)
-private val NeonOrange = Color(0xFFFF9A1A)
-private val TextMuted = Color(0xFF8D8AA8)
-private val DarkOrangeText = Color(0xFF3A1A00)
+private val BgDark = Color(0xFF020306)
+private val CardDark = Color(0xFF0D0F14)
+private val CardBorder = Color(0x22FFFFFF)
+private val NeonOrange = Color(0xFFFF7A00)
+private val TextMuted = Color(0xFF8A90A0)
+private val DarkOrangeText = Color(0xFF1A0A00)
 
 @Composable
 fun ArchiveBrowserScreen(
@@ -659,7 +659,7 @@ private fun ExtractionProgressDialog(
                             progress = { (state.percent / 100f).coerceIn(0f, 1f) },
                             modifier = Modifier.fillMaxWidth(),
                             color = NeonOrange,
-                            trackColor = Color(0xFF242136)
+                            trackColor = Color(0xFF151922)
                         )
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("${state.percent}%", color = NeonOrange, fontWeight = FontWeight.Bold, fontSize = 14.sp)

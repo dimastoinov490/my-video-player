@@ -68,7 +68,7 @@ private fun fmtAudioTime(ms: Long): String {
 }
 
 /* =========================================================================
-   ARTBOARD 4 — DEDICATED FULL-SCREEN AUDIO PLAYER
+   ПОЛНОЭКРАННЫЙ АУДИОПЛЕЕР
    ========================================================================= */
 @Composable
 fun AudioPlayerOverlay(
@@ -119,20 +119,20 @@ fun AudioPlayerOverlay(
             .background(
                 Brush.linearGradient(
                     colors = listOf(
-                        Color(0xFF0C0916),
-                        Color(0xFF1A0B22),
-                        Color(0xFF471808)
+                        Color(0xFF020306),
+                        Color(0xFF080A0E),
+                        Color(0xFF140B04)
                     ),
                     start = Offset.Zero,
                     end = Offset(900f, 1900f)
                 )
             )
     ) {
-        // Ambient radial glows (Artboard 4)
+        // Subtle warm orange radial glow
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0x456A20FF), Color.Transparent),
+                    colors = listOf(Color(0x28FF7A00), Color.Transparent),
                     center = Offset(size.width * 0.16f, size.height * 0.82f),
                     radius = size.width * 0.65f
                 ),
@@ -141,7 +141,7 @@ fun AudioPlayerOverlay(
             )
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0x4DFF6A00), Color.Transparent),
+                    colors = listOf(Color(0x3DFF7A00), Color.Transparent),
                     center = Offset(size.width * 0.86f, size.height * 0.88f),
                     radius = size.width * 0.72f
                 ),
@@ -200,7 +200,7 @@ fun AudioPlayerOverlay(
                         Icon(
                             imageVector = Icons.Default.Tune,
                             contentDescription = "Эквалайзер",
-                            tint = Color(0xFFFF9A1A)
+                            tint = Color(0xFFFF7A00)
                         )
                     }
                     IconButton(
@@ -232,25 +232,25 @@ fun AudioPlayerOverlay(
                             elevation = if (isPlaying) (22f * coverPulse).dp else 10.dp,
                             shape = RoundedCornerShape(28.dp),
                             spotColor = Color(0xAAFF7A00),
-                            ambientColor = Color(0xAA6A20FF)
+                            ambientColor = Color(0x44FF7A00)
                         )
                         .clip(RoundedCornerShape(28.dp))
                         .background(
                             Brush.linearGradient(
                                 colors = listOf(
-                                    Color(0xFF281948),
-                                    Color(0xFF150D27),
-                                    Color(0xFF3E180A)
+                                    Color(0xFF1A1E26),
+                                    Color(0xFF0D0F14),
+                                    Color(0xFF2C1708)
                                 )
                             )
                         )
-                        .border(1.5.dp, Color(0x66FF9A1A), RoundedCornerShape(28.dp)),
+                        .border(1.5.dp, Color(0x66FF7A00), RoundedCornerShape(28.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Canvas(modifier = Modifier.size(134.dp)) {
                         drawCircle(
                             brush = Brush.radialGradient(
-                                colors = listOf(Color(0x33FF9A1A), Color(0xFF0A0812))
+                                colors = listOf(Color(0x33FF7A00), Color(0xFF080A0E))
                             ),
                             radius = size.minDimension / 2f
                         )
@@ -277,18 +277,18 @@ fun AudioPlayerOverlay(
                     )
                 }
 
-                // Floating #FF9A1A Circle Music Badge at bottom-right
+                // Floating #FF7A00 Circle Music Badge at bottom-right
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
                         .size(48.dp)
-                        .shadow(10.dp, CircleShape, spotColor = Color(0xFFFF8A00))
+                        .shadow(10.dp, CircleShape, spotColor = Color(0xFFFF7A00))
                         .clip(CircleShape)
                         .background(
-                            Brush.linearGradient(listOf(Color(0xFFFFB020), Color(0xFFFF6A00)))
+                            Brush.linearGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF6A00)))
                         )
-                        .border(2.dp, Color(0xFF1A0B22), CircleShape),
+                        .border(2.dp, Color(0xFF080A0E), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -318,7 +318,7 @@ fun AudioPlayerOverlay(
 
             Text(
                 text = subtitle.ifBlank { "Аудиодорожка Nexora" },
-                color = Color(0xFFB8B5CE),
+                color = Color(0xFF8A90A0),
                 fontSize = 13.5.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -368,14 +368,14 @@ fun AudioPlayerOverlay(
                     val fillW = (size.width * progressFraction).coerceIn(0f, size.width)
                     if (fillW > 0f) {
                         drawRoundRect(
-                            brush = Brush.horizontalGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF5200))),
+                            brush = Brush.horizontalGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF7A00))),
                             topLeft = Offset(0f, y),
                             size = Size(fillW, lineH),
                             cornerRadius = CornerRadius(r, r)
                         )
                     }
                     val cx = fillW.coerceIn(7.dp.toPx(), (size.width - 7.dp.toPx()).coerceAtLeast(7.dp.toPx()))
-                    drawCircle(color = Color(0x66FF8C00), radius = 11.dp.toPx(), center = Offset(cx, size.height / 2f))
+                    drawCircle(color = Color(0x66FF7A00), radius = 11.dp.toPx(), center = Offset(cx, size.height / 2f))
                     drawCircle(color = Color.White, radius = 7.dp.toPx(), center = Offset(cx, size.height / 2f))
                 }
             }
@@ -386,13 +386,13 @@ fun AudioPlayerOverlay(
             ) {
                 Text(
                     text = fmtAudioTime(currentTimeMs),
-                    color = Color(0xFFE4E2F0),
+                    color = Color(0xFFECEEF2),
                     fontSize = 12.sp,
                     fontFamily = FontFamily.Monospace
                 )
                 Text(
                     text = fmtAudioTime(totalDurationMs),
-                    color = Color(0xFFA9A7C4),
+                    color = Color(0xFF8A90A0),
                     fontSize = 12.sp,
                     fontFamily = FontFamily.Monospace
                 )
@@ -400,7 +400,7 @@ fun AudioPlayerOverlay(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // 5-Button Transport Controls (Artboard 4)
+            // 5-Button Transport Controls
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -415,7 +415,7 @@ fun AudioPlayerOverlay(
                     Icon(
                         imageVector = Icons.Default.Shuffle,
                         contentDescription = "Перемешать",
-                        tint = if (isShuffle) Color(0xFFFF9A1A) else Color(0xFFA9A7C4)
+                        tint = if (isShuffle) Color(0xFFFF7A00) else Color(0xFF8A90A0)
                     )
                 }
 
@@ -441,9 +441,9 @@ fun AudioPlayerOverlay(
                         .shadow(16.dp, CircleShape, spotColor = Color(0xAAFF7A00))
                         .clip(CircleShape)
                         .background(
-                            Brush.verticalGradient(listOf(Color(0xFF4A2005), Color(0xFF1C0C02)))
+                            Brush.verticalGradient(listOf(Color(0xFF2C1708), Color(0xFF180C04)))
                         )
-                        .border(2.5.dp, Color(0xFFFF9A1A), CircleShape)
+                        .border(2.5.dp, Color(0xFFFF7A00), CircleShape)
                         .clickable(onClick = onTogglePlayPause)
                         .testTag("audio_play_pause_button"),
                     contentAlignment = Alignment.Center
@@ -480,21 +480,21 @@ fun AudioPlayerOverlay(
                     Icon(
                         imageVector = if (repeatMode == VideoRepeatMode.REPEAT_ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
                         contentDescription = "Повтор",
-                        tint = if (repeatMode != VideoRepeatMode.OFF) Color(0xFFFF9A1A) else Color(0xFFA9A7C4)
+                        tint = if (repeatMode != VideoRepeatMode.OFF) Color(0xFFFF7A00) else Color(0xFF8A90A0)
                     )
                 }
             }
 
             Spacer(modifier = Modifier.height(26.dp))
 
-            // Animated Glowing Spectrum Waveform Visualizer (Artboard 4)
+            // Animated Glowing Spectrum Waveform Visualizer
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .background(Color(0x4D0A0714))
-                    .border(1.dp, Color(0x28FF9A1A), RoundedCornerShape(18.dp))
+                    .background(Color(0xCC0D0F14))
+                    .border(1.dp, Color(0x28FF7A00), RoundedCornerShape(18.dp))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -515,9 +515,9 @@ fun AudioPlayerOverlay(
                         val x = i * spacing + (spacing - barW) / 2f
                         val ratio = i.toFloat() / barCount
                         val barColor = Color(
-                            red = 1.0f - ratio * 0.15f,
-                            green = (0.68f - ratio * 0.36f).coerceIn(0.2f, 0.8f),
-                            blue = (0.1f + ratio * 0.65f).coerceIn(0.1f, 0.85f),
+                            red = 1.0f,
+                            green = (0.48f + ratio * 0.25f).coerceIn(0.35f, 0.78f),
+                            blue = (ratio * 0.08f).coerceIn(0f, 0.12f),
                             alpha = if (isPlaying) 0.92f else 0.45f
                         )
                         drawRoundRect(
@@ -536,7 +536,7 @@ fun AudioPlayerOverlay(
 }
 
 /* =========================================================================
-   ARTBOARD 9 — INTERACTIVE 5-BAND EQUALIZER DIALOG
+   5-ПОЛОСНЫЙ ЭКВАЛАЙЗЕР
    ========================================================================= */
 @Composable
 fun EqualizerDialog(
@@ -550,14 +550,14 @@ fun EqualizerDialog(
         Surface(
             shape = RoundedCornerShape(22.dp),
             color = Color.Transparent,
-            border = BorderStroke(1.5.dp, Color(0x809664AA)),
+            border = BorderStroke(1.5.dp, Color(0x55FF7A00)),
             shadowElevation = 24.dp,
             modifier = Modifier.widthIn(min = 290.dp, max = 380.dp)
         ) {
             Column(
                 modifier = Modifier
                     .background(
-                        Brush.verticalGradient(listOf(Color(0xFF0F0C18), Color(0xFF050309)))
+                        Brush.verticalGradient(listOf(Color(0xFF0D0F14), Color(0xFF020306)))
                     )
                     .padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -574,7 +574,7 @@ fun EqualizerDialog(
                         Icon(
                             imageVector = Icons.Default.Tune,
                             contentDescription = null,
-                            tint = Color(0xFFFF9A1A),
+                            tint = Color(0xFFFF7A00),
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
@@ -589,9 +589,9 @@ fun EqualizerDialog(
                         onCheckedChange = { onStateChanged(state.copy(enabled = it)) },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.White,
-                            checkedTrackColor = Color(0xFFFF8A00),
-                            uncheckedThumbColor = Color(0xFFC9C7E0),
-                            uncheckedTrackColor = Color(0xFF28253A)
+                            checkedTrackColor = Color(0xFFFF7A00),
+                            uncheckedThumbColor = Color(0xFF8A90A0),
+                            uncheckedTrackColor = Color(0xFF1A1E26)
                         )
                     )
                 }
@@ -616,15 +616,15 @@ fun EqualizerDialog(
                                 )
                             },
                             shape = RoundedCornerShape(14.dp),
-                            color = if (active) Color(0xFFFF8A00) else Color(0xFF171426),
+                            color = if (active) Color(0xFFFF7A00) else Color(0xFF0D0F14),
                             border = BorderStroke(
                                 1.dp,
-                                if (active) Color(0xFFFFC01A) else Color(0x28FFFFFF)
+                                if (active) Color(0xFFFF9A1A) else Color(0x22FFFFFF)
                             )
                         ) {
                             Text(
                                 text = presetName,
-                                color = if (active) Color(0xFF2A1000) else Color(0xFFE4E2F0),
+                                color = if (active) Color(0xFF1A0A00) else Color(0xFFECEEF2),
                                 fontSize = 12.sp,
                                 fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
@@ -638,7 +638,7 @@ fun EqualizerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(Color(0xFF141122))
+                        .background(Color(0xFF080A0E))
                         .border(1.dp, Color(0x22FFFFFF), RoundedCornerShape(18.dp))
                         .padding(horizontal = 10.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
@@ -652,7 +652,7 @@ fun EqualizerDialog(
                         ) {
                             Text(
                                 text = (if (dbVal > 0f) "+" else "") + "${dbVal.roundToInt()}dB",
-                                color = Color(0xFFFF9A1A),
+                                color = Color(0xFFFF7A00),
                                 fontSize = 11.sp,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.SemiBold
@@ -713,7 +713,7 @@ fun EqualizerDialog(
                                     val fillH = size.height * fraction
                                     if (fillH > 0f) {
                                         drawRoundRect(
-                                            brush = Brush.verticalGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF5200))),
+                                            brush = Brush.verticalGradient(listOf(Color(0xFFFF9A1A), Color(0xFFFF7A00))),
                                             topLeft = Offset(left, size.height - fillH),
                                             size = Size(railW, fillH),
                                             cornerRadius = CornerRadius(railW / 2f, railW / 2f)
@@ -721,7 +721,7 @@ fun EqualizerDialog(
                                     }
                                     val knobY = (size.height - fillH).coerceIn(8.dp.toPx(), size.height - 8.dp.toPx())
                                     drawCircle(
-                                        color = Color(0x70FF8A00),
+                                        color = Color(0x70FF7A00),
                                         radius = 10.dp.toPx(),
                                         center = Offset(size.width / 2f, knobY)
                                     )
@@ -735,7 +735,7 @@ fun EqualizerDialog(
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = freq,
-                                color = Color(0xFFA9A7C4),
+                                color = Color(0xFF8A90A0),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -746,8 +746,8 @@ fun EqualizerDialog(
                 Button(
                     onClick = onDismiss,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFF9A1A),
-                        contentColor = Color(0xFF3A1A00)
+                        containerColor = Color(0xFFFF7A00),
+                        contentColor = Color(0xFF1A0A00)
                     ),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
@@ -762,7 +762,7 @@ fun EqualizerDialog(
 }
 
 /* =========================================================================
-   ARTBOARD 12 — SUBTITLES & AUDIO TRACK CUSTOMIZATION DIALOG
+   СУБТИТРЫ И ЗВУКОВАЯ ДОРОЖКА
    ========================================================================= */
 @Composable
 fun SubtitlesCustomizationDialog(
@@ -778,21 +778,21 @@ fun SubtitlesCustomizationDialog(
     onDismiss: () -> Unit
 ) {
     val subColorSwatches = remember {
-        listOf("#ECECF0", "#FFA500", "#2F6BFF", "#2EE26A", "#FF2D8F")
+        listOf("#ECEEF2", "#FF7A00", "#2F6BFF", "#2EE26A", "#FF2D8F")
     }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(22.dp),
             color = Color.Transparent,
-            border = BorderStroke(1.5.dp, Color(0x809664AA)),
+            border = BorderStroke(1.5.dp, Color(0x55FF7A00)),
             shadowElevation = 24.dp,
             modifier = Modifier.widthIn(min = 290.dp, max = 380.dp)
         ) {
             Column(
                 modifier = Modifier
                     .background(
-                        Brush.verticalGradient(listOf(Color(0xFF0F0C18), Color(0xFF050309)))
+                        Brush.verticalGradient(listOf(Color(0xFF0D0F14), Color(0xFF020306)))
                     )
                     .padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -810,7 +810,7 @@ fun SubtitlesCustomizationDialog(
                         Icon(
                             imageVector = Icons.Default.Subtitles,
                             contentDescription = null,
-                            tint = Color(0xFFFF9A1A),
+                            tint = Color(0xFFFF7A00),
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
@@ -833,9 +833,9 @@ fun SubtitlesCustomizationDialog(
                         },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.White,
-                            checkedTrackColor = Color(0xFFFF8A00),
-                            uncheckedThumbColor = Color(0xFFC9C7E0),
-                            uncheckedTrackColor = Color(0xFF28253A)
+                            checkedTrackColor = Color(0xFFFF7A00),
+                            uncheckedThumbColor = Color(0xFF8A90A0),
+                            uncheckedTrackColor = Color(0xFF1A1E26)
                         )
                     )
                 }
@@ -846,25 +846,25 @@ fun SubtitlesCustomizationDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Text Size Pill (Artboard 12)
+                    // Text Size Pill
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(Color(0xFF171424))
+                            .background(Color(0xFF080A0E))
                             .border(1.dp, Color(0x22FFFFFF), RoundedCornerShape(14.dp))
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Размер текста", color = Color(0xFFE4E2F0), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("Размер текста", color = Color(0xFFECEEF2), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Surface(
                                 onClick = {
                                     onStyleChanged(subStyle.copy(fontSizeSp = (subStyle.fontSizeSp - 2).coerceIn(12, 32)))
                                 },
                                 shape = CircleShape,
-                                color = Color(0xFF252136),
+                                color = Color(0xFF151922),
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -873,7 +873,7 @@ fun SubtitlesCustomizationDialog(
                             }
                             Text(
                                 text = "${subStyle.fontSizeSp} sp",
-                                color = Color(0xFFFF9A1A),
+                                color = Color(0xFFFF7A00),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace
@@ -883,7 +883,7 @@ fun SubtitlesCustomizationDialog(
                                     onStyleChanged(subStyle.copy(fontSizeSp = (subStyle.fontSizeSp + 2).coerceIn(12, 32)))
                                 },
                                 shape = CircleShape,
-                                color = Color(0xFF252136),
+                                color = Color(0xFF151922),
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -893,17 +893,17 @@ fun SubtitlesCustomizationDialog(
                         }
                     }
 
-                    // Text Color Capsule w/ 5 Glowing Dots (Artboard 12)
+                    // Text Color Capsule
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(Color(0xFF171424))
+                            .background(Color(0xFF080A0E))
                             .border(1.dp, Color(0x22FFFFFF), RoundedCornerShape(14.dp))
                             .padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("Цвет текста", color = Color(0xFFE4E2F0), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("Цвет текста", color = Color(0xFFECEEF2), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -929,11 +929,11 @@ fun SubtitlesCustomizationDialog(
                         }
                     }
 
-                    HorizontalDivider(color = Color(0x286E5FBE))
+                    HorizontalDivider(color = Color(0x22FFFFFF))
 
-                    Text("Язык субтитров", color = Color(0xFFFF9A1A), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                    Text("Язык субтитров", color = Color(0xFFFF7A00), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (useNativeFallback) {
-                        Text("Выбор дорожек недоступен в резервном Android-плеере.", color = Color(0xFFA9A7C4), fontSize = 12.sp)
+                        Text("Выбор дорожек недоступен в резервном Android-плеере.", color = Color(0xFF8A90A0), fontSize = 12.sp)
                     } else {
                         Row(
                             modifier = Modifier
@@ -947,14 +947,14 @@ fun SubtitlesCustomizationDialog(
                                 selected = selectedSubtitleTrack == -1,
                                 onClick = { onSelectSubtitleTrack(-1) },
                                 colors = RadioButtonDefaults.colors(
-                                    selectedColor = Color(0xFFFF9A1A),
-                                    unselectedColor = Color(0xFF8D8AA8)
+                                    selectedColor = Color(0xFFFF7A00),
+                                    unselectedColor = Color(0xFF8A90A0)
                                 )
                             )
-                            Text("Отключены", color = Color(0xFFE4E2F0), fontSize = 13.sp)
+                            Text("Отключены", color = Color(0xFFECEEF2), fontSize = 13.sp)
                         }
                         if (subtitleTracks.isEmpty()) {
-                            Text("Встроенные субтитры не обнаружены.", color = Color(0xFFA9A7C4), fontSize = 12.sp)
+                            Text("Встроенные субтитры не обнаружены.", color = Color(0xFF8A90A0), fontSize = 12.sp)
                         } else {
                             subtitleTracks.forEach { track ->
                                 Row(
@@ -969,23 +969,23 @@ fun SubtitlesCustomizationDialog(
                                         selected = selectedSubtitleTrack == track.id,
                                         onClick = { onSelectSubtitleTrack(track.id) },
                                         colors = RadioButtonDefaults.colors(
-                                            selectedColor = Color(0xFFFF9A1A),
-                                            unselectedColor = Color(0xFF8D8AA8)
+                                            selectedColor = Color(0xFFFF7A00),
+                                            unselectedColor = Color(0xFF8A90A0)
                                         )
                                     )
-                                    Text(track.name.ifBlank { "Субтитры ${track.id}" }, color = Color(0xFFE4E2F0), fontSize = 13.sp)
+                                    Text(track.name.ifBlank { "Субтитры ${track.id}" }, color = Color(0xFFECEEF2), fontSize = 13.sp)
                                 }
                             }
                         }
                     }
 
-                    HorizontalDivider(color = Color(0x286E5FBE))
+                    HorizontalDivider(color = Color(0x22FFFFFF))
 
-                    Text("Звуковая дорожка", color = Color(0xFFFF9A1A), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                    Text("Звуковая дорожка", color = Color(0xFFFF7A00), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     if (useNativeFallback) {
-                        Text("Выбор дорожек недоступен в резервном Android-плеере.", color = Color(0xFFA9A7C4), fontSize = 12.sp)
+                        Text("Выбор дорожек недоступен в резервном Android-плеере.", color = Color(0xFF8A90A0), fontSize = 12.sp)
                     } else if (audioTracks.isEmpty()) {
-                        Text("Звуковые дорожки пока не обнаружены.", color = Color(0xFFA9A7C4), fontSize = 12.sp)
+                        Text("Звуковые дорожки пока не обнаружены.", color = Color(0xFF8A90A0), fontSize = 12.sp)
                     } else {
                         audioTracks.forEach { track ->
                             Row(
@@ -1000,11 +1000,11 @@ fun SubtitlesCustomizationDialog(
                                     selected = selectedAudioTrack == track.id,
                                     onClick = { onSelectAudioTrack(track.id) },
                                     colors = RadioButtonDefaults.colors(
-                                        selectedColor = Color(0xFFFF9A1A),
-                                        unselectedColor = Color(0xFF8D8AA8)
+                                        selectedColor = Color(0xFFFF7A00),
+                                        unselectedColor = Color(0xFF8A90A0)
                                     )
                                 )
-                                Text(track.name.ifBlank { "Дорожка ${track.id}" }, color = Color(0xFFE4E2F0), fontSize = 13.sp)
+                                Text(track.name.ifBlank { "Дорожка ${track.id}" }, color = Color(0xFFECEEF2), fontSize = 13.sp)
                             }
                         }
                     }
@@ -1013,8 +1013,8 @@ fun SubtitlesCustomizationDialog(
                 Button(
                     onClick = onDismiss,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFF9A1A),
-                        contentColor = Color(0xFF3A1A00)
+                        containerColor = Color(0xFFFF7A00),
+                        contentColor = Color(0xFF1A0A00)
                     ),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier

@@ -419,7 +419,7 @@ fun ExactHtmlVideoLibraryView(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF030208))
+            .background(Color(0xFF020306))
     ) {
         AndroidView(
             factory = { ctx ->
@@ -429,7 +429,7 @@ fun ExactHtmlVideoLibraryView(
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
                     setLayerType(View.LAYER_TYPE_HARDWARE, null)
-                    setBackgroundColor(android.graphics.Color.parseColor("#030208"))
+                    setBackgroundColor(android.graphics.Color.parseColor("#020306"))
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.allowFileAccess = true
@@ -1320,27 +1320,6 @@ fun ExactHtmlVideoLibraryView(
                         fun setAccentHex(hex: String) {
                             PlaybackPreferences.setAccentHex(context, hex)
                             Handler(Looper.getMainLooper()).post {
-                                val parsed = try {
-                                    Color(android.graphics.Color.parseColor(hex))
-                                } catch (_: Exception) {
-                                    Color(0xFFFF9A1A)
-                                }
-                                val curTheme = ThemeManager.activeTheme
-                                ThemeManager.saveAndApplyAiTheme(
-                                    context = context,
-                                    name = curTheme.name,
-                                    description = curTheme.description,
-                                    primary = parsed,
-                                    secondary = curTheme.secondary,
-                                    background = curTheme.background,
-                                    surface = curTheme.surface,
-                                    playerControlStyle = curTheme.playerControlStyle,
-                                    buttonSize = curTheme.buttonSize,
-                                    cornerRadiusDp = curTheme.cornerRadiusDp,
-                                    controlPanelBg = curTheme.controlPanelBg,
-                                    buttonShape = curTheme.buttonShape,
-                                    activeButtons = curTheme.activeButtons
-                                )
                                 val cfg = ThemeConfigManager.currentConfig
                                 ThemeConfigManager.applyConfig(
                                     cfg.copy(

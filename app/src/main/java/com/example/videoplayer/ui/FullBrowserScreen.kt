@@ -69,12 +69,12 @@ fun FullBrowserScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF030208))
+            .background(Color(0xFF020306))
             .navigationBarsPadding()
     ) {
         // Верхняя панель управления браузером (Адресная строка и кнопки)
         Surface(
-            color = Color(0xFF14121C),
+            color = Color(0xFF0D0F14),
             contentColor = Color.White,
             tonalElevation = 4.dp,
             modifier = Modifier.fillMaxWidth()
@@ -126,8 +126,8 @@ fun FullBrowserScreen(
                     Button(
                         onClick = onClose,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFFF9A1A),
-                            contentColor = Color(0xFF3A1A00)
+                            containerColor = Color(0xFFFF7A00),
+                            contentColor = Color(0xFF1A0A00)
                         ),
                         modifier = Modifier.testTag("browser_close_button")
                     ) {
@@ -146,7 +146,7 @@ fun FullBrowserScreen(
                 Text(
                     text = currentUrl,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF8D8AA8),
+                    color = Color(0xFF8A90A0),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -158,8 +158,8 @@ fun FullBrowserScreen(
         if (progress in 1..99) {
             LinearProgressIndicator(
                 progress = { progress / 100f },
-                color = Color(0xFFFF9A1A),
-                trackColor = Color(0xFF242136),
+                color = Color(0xFFFF7A00),
+                trackColor = Color(0xFF151922),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.dp)

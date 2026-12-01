@@ -161,7 +161,7 @@ fun VideoLibraryScreen(
     }
 
     Scaffold(
-        containerColor = Color(0xFF030208),
+        containerColor = Color(0xFF020306),
         bottomBar = {}
     ) { innerPadding ->
         Box(
@@ -405,7 +405,7 @@ fun VideoCardItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(115.dp)
-                    .background(Color(0xFF14121C))
+                    .background(Color(0xFF0D0F14))
             ) {
                 if (video.thumbnailResId != null) {
                     Image(

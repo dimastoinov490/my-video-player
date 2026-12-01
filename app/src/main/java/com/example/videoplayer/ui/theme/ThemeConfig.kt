@@ -38,21 +38,21 @@ data class ButtonConfig(
  * сериализуемая в JSON и мгновенно применяемая без пересборки APK.
  */
 data class DynamicPlayerConfig(
-    // 1. Цветовая палитра: обсидианово-фиолетовый фон (#030208 / #0D0B1A) и огненный неоновый оранжевый (#FF9A1A -> #FF5200)
-    val backgroundHex: String = "#030208",
-    val primaryAccentHex: String = "#FF9A1A",
-    val secondaryAccentHex: String = "#FF5200",
-    val surfaceHex: String = "#0D0B1A",
-    val controlPanelBgHex: String = "#14121C",
-    val progressBarStartHex: String = "#FF9A1A",
-    val progressBarEndHex: String = "#FF6A00",
+    // 1. Цветовая палитра: классический тёмный фон (#020306 / #0D0F14) и фирменный оранжевый неон (#FF7A00)
+    val backgroundHex: String = "#0A0C10",
+    val primaryAccentHex: String = "#FF7A00",
+    val secondaryAccentHex: String = "#FFAA00",
+    val surfaceHex: String = "#141822",
+    val controlPanelBgHex: String = "#121620",
+    val progressBarStartHex: String = "#FF7A00",
+    val progressBarEndHex: String = "#FFD600",
     val textColorHex: String = "#FFFFFF",
 
-    // 2. Геометрия и стиль: обсидиановое стекло и мягкое неоновое свечение
+    // 2. Геометрия и стиль
     val buttonShape: String = "circle", // "circle", "rounded", "square", "pill"
-    val cornerRadiusDp: Int = 22,
+    val cornerRadiusDp: Int = 20,
     val controlPanelPaddingDp: Int = 12,
-    val glowEnabled: Boolean = true,
+    val glowEnabled: Boolean = false,
     val centerPlayBorderWidthDp: Int = 2,
     val spotlightBeamEnabled: Boolean = false,
 
@@ -75,13 +75,13 @@ data class DynamicPlayerConfig(
     val moreMenuButton: ButtonConfig = ButtonConfig(visible = true, sizeDp = 40, paddingDp = 4)
 ) {
     // Helper color getters for Compose
-    val backgroundColor: Color get() = parseHex(backgroundHex, Color(0xFF030208))
-    val primaryAccentColor: Color get() = parseHex(primaryAccentHex, Color(0xFFFF9A1A))
-    val secondaryAccentColor: Color get() = parseHex(secondaryAccentHex, Color(0xFFFF5200))
-    val surfaceColor: Color get() = parseHex(surfaceHex, Color(0xFF0D0B1A))
-    val controlPanelBgColor: Color get() = parseHex(controlPanelBgHex, Color(0xFF14121C))
-    val progressBarStartColor: Color get() = parseHex(progressBarStartHex, Color(0xFFFF9A1A))
-    val progressBarEndColor: Color get() = parseHex(progressBarEndHex, Color(0xFFFF6A00))
+    val backgroundColor: Color get() = parseHex(backgroundHex, Color(0xFF0A0C10))
+    val primaryAccentColor: Color get() = parseHex(primaryAccentHex, Color(0xFFFF7A00))
+    val secondaryAccentColor: Color get() = parseHex(secondaryAccentHex, Color(0xFFFFAA00))
+    val surfaceColor: Color get() = parseHex(surfaceHex, Color(0xFF141822))
+    val controlPanelBgColor: Color get() = parseHex(controlPanelBgHex, Color(0xFF121620))
+    val progressBarStartColor: Color get() = parseHex(progressBarStartHex, Color(0xFFFF7A00))
+    val progressBarEndColor: Color get() = parseHex(progressBarEndHex, Color(0xFFFFD600))
     val textColor: Color get() = parseHex(textColorHex, Color.White)
 
     fun toJson(indent: Int = 2): String {
@@ -130,24 +130,7 @@ data class DynamicPlayerConfig(
     }
 
     companion object {
-        fun defaultNeon(): DynamicPlayerConfig = obsidianOrangePreset()
-
-        fun obsidianOrangePreset(): DynamicPlayerConfig = DynamicPlayerConfig(
-            backgroundHex = "#030208",
-            primaryAccentHex = "#FF9A1A",
-            secondaryAccentHex = "#FF5200",
-            surfaceHex = "#0D0B1A",
-            controlPanelBgHex = "#14121C",
-            progressBarStartHex = "#FF9A1A",
-            progressBarEndHex = "#FF6A00",
-            textColorHex = "#FFFFFF",
-            buttonShape = "circle",
-            cornerRadiusDp = 22,
-            controlPanelPaddingDp = 12,
-            glowEnabled = true,
-            centerPlayBorderWidthDp = 2,
-            spotlightBeamEnabled = false
-        )
+        fun defaultNeon(): DynamicPlayerConfig = neonOrangePreset()
 
         fun screenshotPreset(): DynamicPlayerConfig = DynamicPlayerConfig(
             backgroundHex = "#05050D",
@@ -224,21 +207,21 @@ data class DynamicPlayerConfig(
             val bottomBar = root.optJSONObject("bottomBar")
 
             return DynamicPlayerConfig(
-                backgroundHex = root.optString("backgroundHex", "#05050D"),
-                primaryAccentHex = root.optString("primaryAccentHex", "#9D00FF"),
-                secondaryAccentHex = root.optString("secondaryAccentHex", "#00E5FF"),
-                surfaceHex = root.optString("surfaceHex", "#0E101A"),
-                controlPanelBgHex = root.optString("controlPanelBgHex", "#05050D"),
-                progressBarStartHex = root.optString("progressBarStartHex", "#00E5FF"),
-                progressBarEndHex = root.optString("progressBarEndHex", "#9D00FF"),
+                backgroundHex = root.optString("backgroundHex", "#0A0C10"),
+                primaryAccentHex = root.optString("primaryAccentHex", "#FF7A00"),
+                secondaryAccentHex = root.optString("secondaryAccentHex", "#FFAA00"),
+                surfaceHex = root.optString("surfaceHex", "#141822"),
+                controlPanelBgHex = root.optString("controlPanelBgHex", "#121620"),
+                progressBarStartHex = root.optString("progressBarStartHex", "#FF7A00"),
+                progressBarEndHex = root.optString("progressBarEndHex", "#FFD600"),
                 textColorHex = root.optString("textColorHex", "#FFFFFF"),
 
                 buttonShape = root.optString("buttonShape", "circle"),
-                cornerRadiusDp = root.optInt("cornerRadiusDp", 18),
+                cornerRadiusDp = root.optInt("cornerRadiusDp", 20),
                 controlPanelPaddingDp = root.optInt("controlPanelPaddingDp", 12),
                 glowEnabled = root.optBoolean("glowEnabled", false),
                 centerPlayBorderWidthDp = root.optInt("centerPlayBorderWidthDp", 2),
-                spotlightBeamEnabled = root.optBoolean("spotlightBeamEnabled", true),
+                spotlightBeamEnabled = root.optBoolean("spotlightBeamEnabled", false),
 
                 logo = ButtonConfig.fromJson(topBar?.optJSONObject("logo")),
                 title = ButtonConfig.fromJson(topBar?.optJSONObject("title")),
@@ -255,49 +238,6 @@ data class DynamicPlayerConfig(
                 pipButton = ButtonConfig.fromJson(bottomBar?.optJSONObject("pipButton")),
                 moreMenuButton = ButtonConfig.fromJson(bottomBar?.optJSONObject("moreMenuButton"))
             )
-        }
-
-        /**
-         * Автоматическая конвертация детекции офлайн-детектора YOLO в DynamicPlayerConfig.
-         */
-        fun fromYoloDetection(yoloOutputJson: String): DynamicPlayerConfig {
-            return try {
-                val root = JSONObject(yoloOutputJson)
-                val detectedElements = root.optJSONArray("detected_classes")
-                val classes = mutableSetOf<String>()
-                if (detectedElements != null) {
-                    for (i in 0 until detectedElements.length()) {
-                        classes.add(detectedElements.optString(i).lowercase())
-                    }
-                }
-
-                // Извлечение палитры из YOLO детектора если она есть
-                val paletteObj = root.optJSONObject("palette")
-                val primary = paletteObj?.optString("primary_color", "#9D00FF") ?: "#9D00FF"
-                val secondary = paletteObj?.optString("secondary_color", "#00E5FF") ?: "#00E5FF"
-                val bg = paletteObj?.optString("background_color", "#05050D") ?: "#05050D"
-
-                DynamicPlayerConfig(
-                    backgroundHex = bg,
-                    primaryAccentHex = primary,
-                    secondaryAccentHex = secondary,
-                    progressBarStartHex = primary,
-                    progressBarEndHex = secondary,
-                    glowEnabled = false,
-                    logo = ButtonConfig(visible = classes.isEmpty() || classes.contains("logo")),
-                    castButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("cast") || classes.contains("chromecast")),
-                    bigPlayButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("big_play") || classes.contains("center_play")),
-                    subtitlesListButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("subtitles") || classes.contains("cc")),
-                    repeatButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("repeat") || classes.contains("loop")),
-                    prevButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("prev")),
-                    playPauseButton = ButtonConfig(visible = true),
-                    nextButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("next")),
-                    pipButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("pip") || classes.contains("picture_in_picture")),
-                    moreMenuButton = ButtonConfig(visible = classes.isEmpty() || classes.contains("more") || classes.contains("menu"))
-                )
-            } catch (_: Exception) {
-                defaultNeon()
-            }
         }
 
         private fun parseHex(hex: String, fallback: Color): Color {
@@ -353,16 +293,6 @@ object ThemeConfigManager {
     fun applyJson(jsonString: String, context: Context? = null): Result<DynamicPlayerConfig> {
         return try {
             val config = DynamicPlayerConfig.fromJson(jsonString)
-            applyConfig(config, context)
-            Result.success(config)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    fun applyYoloJson(yoloJson: String, context: Context? = null): Result<DynamicPlayerConfig> {
-        return try {
-            val config = DynamicPlayerConfig.fromYoloDetection(yoloJson)
             applyConfig(config, context)
             Result.success(config)
         } catch (e: Exception) {
