@@ -488,6 +488,7 @@ svg.ic{width:1em;height:1em;display:block}
       <div><h1>Видео и движок</h1><p>Аппаратный рендер и память</p></div></div>
 
     <div class="card static col item" style="--i:1">
+      <div class="kv"><span class="lbl">Текущий видеодвижок:</span><b id="perf-active-engine">Не активен</b></div>
       <div class="kv"><span class="lbl">Процессор:</span><b id="perf-cores">—</b></div>
       <div class="kv"><span class="lbl">Vulkan GPU:</span><b id="perf-vulkan">—</b></div>
       <div class="kv"><span class="lbl">Конвейер:</span><b id="perf-pipeline">—</b></div>
@@ -1340,6 +1341,14 @@ document.querySelectorAll('#l-render-engines .card').forEach(c=>c.addEventListen
 
 function renderPerformance(){
   const s = getSettings();
+  const engineLabels = {
+    libvlc: 'LibVLC (активен)',
+    android_videoview: 'Системный Android VideoView (активен)',
+    webview: 'WebView (активен)',
+    unknown: 'Определяется…',
+    none: 'Не активен'
+  };
+  $('perf-active-engine').textContent = engineLabels[s.active_video_engine || 'none'] || 'Не удалось определить';
   $('perf-cores').textContent = (s.cpu_cores || '—') + ' ядер';
   $('perf-vulkan').textContent = s.vulkan_supported ? 'Поддерживается' : 'Недоступен';
   $('perf-pipeline').textContent = s.vulkan_used ? 'Vulkan Hardware' : 'OpenGL ES / Standard';
