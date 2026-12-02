@@ -1227,6 +1227,7 @@ fun ExactHtmlVideoLibraryView(
                                 json.put("hw_accel", hw)
                                 json.put("force_vulkan", forceVulkan)
                                 json.put("render_engine_mode", renderEngine)
+                                json.put("active_video_engine", prefs.getString("active_video_engine", "none") ?: "none")
                                 json.put("cpu_cores", profile.cpuCores)
                                 json.put("vulkan_supported", profile.isVulkanSupported)
                                 json.put("vulkan_used", profile.isVulkanUsed)
