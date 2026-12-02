@@ -584,6 +584,13 @@ fun PlayerScreen(
         }
         playerManager.onStatusChanged = { status ->
             statusText = status
+            if (!isAudioMode && status == "Playing") {
+                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                    .edit().putString("active_video_engine", "libvlc").apply()
+            } else if (!isAudioMode && status == "Stopped") {
+                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                    .edit().putString("active_video_engine", "none").apply()
+            }
             if (status == "Playing") {
                 isPlaying = true
                 if (!resumePositionApplied) {
@@ -602,6 +609,10 @@ fun PlayerScreen(
                     playerManager.seekTo(0)
                     playerManager.resume()
                 } else {
+                    if (!isAudioMode) {
+                        context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                            .edit().putString("active_video_engine", "none").apply()
+                    }
                     isPlaying = false
                     progressPrefs.edit().remove(progressKey).remove("${progressKey}_duration").apply()
                     savedResumePositionMs = 0L
@@ -636,6 +647,8 @@ fun PlayerScreen(
                             .apply()
                     }
                     resumePositionApplied = false
+                    context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                        .edit().putString("active_video_engine", "unknown").apply()
                     // Stop the failed VLC session before mounting VideoView to avoid
                     // retaining decoder resources or overlapping audio during fallback.
                     coroutineScope.launch {
@@ -659,6 +672,10 @@ fun PlayerScreen(
             if (length > 0) totalDurationMs = length
         }
         onDispose {
+            if (!isAudioMode) {
+                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                    .edit().putString("active_video_engine", "none").apply()
+            }
             playerManager.onTracksChanged = null
             playerManager.onStatusChanged = null
             playerManager.onTimeChanged = null
@@ -852,8 +869,10 @@ fun PlayerScreen(
                                 } catch (e: Exception) {
                                     Log.w("PlayerScreen", "Playback speed is unavailable in native fallback", e)
                                 }
-                                isPlaying = true
                                 mp.start()
+                                isPlaying = true
+                                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                                    .edit().putString("active_video_engine", "android_videoview").apply()
                             }
                             setOnCompletionListener {
                                 if (repeatMode == VideoRepeatMode.REPEAT_ONE) {
