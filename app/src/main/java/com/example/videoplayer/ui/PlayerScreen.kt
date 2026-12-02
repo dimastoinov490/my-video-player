@@ -1155,7 +1155,7 @@ fun PlayerScreen(
                                     }
                                     Text(engineLabel, color = Color.White)
                                 },
-                                leadingIcon = { Icon(Icons.Default.Memory, null, tint = Color(0xFFFF7A00)) },
+                                leadingIcon = { Icon(Icons.Default.Info, null, tint = Color(0xFFFF7A00)) },
                                 enabled = false,
                                 onClick = {}
                             )
