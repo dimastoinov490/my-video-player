@@ -879,10 +879,14 @@ fun PlayerScreen(
                                     start()
                                 } else {
                                     isPlaying = false
+                                    context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                                        .edit().putString("active_video_engine", "none").apply()
                                 }
                             }
                             setOnErrorListener { _, what, extra ->
                                 isPlaying = false
+                                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                                    .edit().putString("active_video_engine", "unknown").apply()
                                 statusText = "Ошибка воспроизведения ($what/$extra)"
                                 Toast.makeText(ctx, "Ошибка воспроизведения", Toast.LENGTH_SHORT).show()
                                 true
