@@ -362,6 +362,15 @@ fun PlayerScreen(
     var nativeVideoView by remember { mutableStateOf<VideoView?>(null) }
     var nativeMediaPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
     var hasStartedVlcPlayback by remember { mutableStateOf(false) }
+    var currentVideoEngine by remember { mutableStateOf("none") }
+
+    fun recordVideoEngine(engine: String) {
+        currentVideoEngine = engine
+        if (!isAudioMode && (engine == "libvlc" || engine == "android_videoview")) {
+            context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
+                .edit().putString("last_video_engine", engine).apply()
+        }
+    }
 
     fun switchAudioTrackByStep(step: Int) {
         if (audioQueue.isEmpty()) return
@@ -585,11 +594,9 @@ fun PlayerScreen(
         playerManager.onStatusChanged = { status ->
             statusText = status
             if (!isAudioMode && status == "Playing") {
-                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                    .edit().putString("active_video_engine", "libvlc").apply()
+                recordVideoEngine("libvlc")
             } else if (!isAudioMode && status == "Stopped") {
-                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                    .edit().putString("active_video_engine", "none").apply()
+                currentVideoEngine = "none"
             }
             if (status == "Playing") {
                 isPlaying = true
@@ -609,10 +616,7 @@ fun PlayerScreen(
                     playerManager.seekTo(0)
                     playerManager.resume()
                 } else {
-                    if (!isAudioMode) {
-                        context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                            .edit().putString("active_video_engine", "none").apply()
-                    }
+                    if (!isAudioMode) currentVideoEngine = "none"
                     isPlaying = false
                     progressPrefs.edit().remove(progressKey).remove("${progressKey}_duration").apply()
                     savedResumePositionMs = 0L
@@ -647,8 +651,7 @@ fun PlayerScreen(
                             .apply()
                     }
                     resumePositionApplied = false
-                    context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                        .edit().putString("active_video_engine", "unknown").apply()
+                    currentVideoEngine = "none"
                     // Stop the failed VLC session before mounting VideoView to avoid
                     // retaining decoder resources or overlapping audio during fallback.
                     coroutineScope.launch {
@@ -672,10 +675,6 @@ fun PlayerScreen(
             if (length > 0) totalDurationMs = length
         }
         onDispose {
-            if (!isAudioMode) {
-                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                    .edit().putString("active_video_engine", "none").apply()
-            }
             playerManager.onTracksChanged = null
             playerManager.onStatusChanged = null
             playerManager.onTimeChanged = null
@@ -871,22 +870,19 @@ fun PlayerScreen(
                                 }
                                 mp.start()
                                 isPlaying = true
-                                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                                    .edit().putString("active_video_engine", "android_videoview").apply()
+                                recordVideoEngine("android_videoview")
                             }
                             setOnCompletionListener {
                                 if (repeatMode == VideoRepeatMode.REPEAT_ONE) {
                                     start()
                                 } else {
                                     isPlaying = false
-                                    context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                                        .edit().putString("active_video_engine", "none").apply()
+                                    currentVideoEngine = "none"
                                 }
                             }
                             setOnErrorListener { _, what, extra ->
                                 isPlaying = false
-                                context.getSharedPreferences("video_prefs", Context.MODE_PRIVATE)
-                                    .edit().putString("active_video_engine", "unknown").apply()
+                                currentVideoEngine = "none"
                                 statusText = "Ошибка воспроизведения ($what/$extra)"
                                 Toast.makeText(ctx, "Ошибка воспроизведения", Toast.LENGTH_SHORT).show()
                                 true
@@ -1150,6 +1146,19 @@ fun PlayerScreen(
                             onDismissRequest = { showTopOverflowMenu = false },
                             modifier = Modifier.background(Color(0xFF0D0F14))
                         ) {
+                            DropdownMenuItem(
+                                text = {
+                                    val engineLabel = when (currentVideoEngine) {
+                                        "libvlc" -> "Текущий движок: LibVLC"
+                                        "android_videoview" -> "Текущий движок: Android VideoView"
+                                        else -> "Текущий движок: не активен"
+                                    }
+                                    Text(engineLabel, color = Color.White)
+                                },
+                                leadingIcon = { Icon(Icons.Default.Memory, null, tint = Color(0xFFFF7A00)) },
+                                enabled = false,
+                                onClick = {}
+                            )
                             DropdownMenuItem(
                                 text = { Text("Информация о видео", color = Color.White) },
                                 leadingIcon = { Icon(Icons.Default.Info, null, tint = Color(0xFFFF7A00)) },
