@@ -999,6 +999,7 @@ fun ExactHtmlVideoLibraryView(
                                 val pass = HttpServerConfig.getPassword(context)
                                 val folder = HttpServerConfig.getBroadcastFolder(context).id
                                 val serverStyle = HttpServerConfig.getServerStyle(context)
+                                val loginStyle = HttpServerConfig.getLoginStyle(context)
                                 val wifiEnabled = WifiDirectManager.isEnabled
                                 val wifiSsid = WifiDirectManager.currentSsid
                                 val wifiPass = WifiDirectManager.currentPass
@@ -1021,6 +1022,7 @@ fun ExactHtmlVideoLibraryView(
                                 json.put("adminDefault", adminDefault)
                                 json.put("folder", folder)
                                 json.put("serverStyle", serverStyle)
+                                json.put("loginStyle", loginStyle)
 
                                 val wifiJson = JSONObject()
                                 wifiJson.put("enabled", wifiEnabled)
@@ -1094,6 +1096,9 @@ fun ExactHtmlVideoLibraryView(
                                     }
                                     "server_style" -> {
                                         HttpServerConfig.setServerStyle(context, value)
+                                    }
+                                    "login_style" -> {
+                                        HttpServerConfig.setLoginStyle(context, value)
                                     }
                                 }
                             }

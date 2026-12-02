@@ -439,11 +439,14 @@ svg.ic{width:1em;height:1em;display:block}
     <div class="lbl item" style="--i:10;margin:calc(10*var(--u)) calc(8*var(--u)) calc(18*var(--u))">Стиль веб-интерфейса сервера:</div>
     <div id="l-server-styles"></div>
 
-    <div class="row item" style="--i:12"><b>Передача по QR и Wi‑Fi Direct</b><span class="caps">Wi‑Fi</span></div>
-    <div class="card static item" style="--i:13"><div class="tile"><svg class="ic"><use href="#i-wifi"/></svg></div>
+    <div class="lbl item" style="--i:12;margin:calc(10*var(--u)) calc(8*var(--u)) calc(18*var(--u))">Оформление окна входа (логин / пароль):</div>
+    <div id="l-login-styles"></div>
+
+    <div class="row item" style="--i:14"><b>Передача по QR и Wi‑Fi Direct</b><span class="caps">Wi‑Fi</span></div>
+    <div class="card static item" style="--i:15"><div class="tile"><svg class="ic"><use href="#i-wifi"/></svg></div>
       <div class="body"><div class="t">Wi‑Fi Direct &amp; QR передача</div><div class="s" id="wf-status" style="white-space:normal">Прямое подключение по QR с паролем от Wi‑Fi Direct</div></div>
       <button class="sw" id="sw-wifi" role="switch" aria-checked="false"><i></i></button></div>
-    <div class="card static col item hide" id="wifi-card" style="--i:14">
+    <div class="card static col item hide" id="wifi-card" style="--i:16">
       <div class="kv"><span class="lbl">Имя сети (SSID):</span><b id="wf-ssid">—</b></div>
       <div class="kv"><span class="lbl">Пароль Wi‑Fi:</span><b id="wf-pass">—</b></div>
       <div class="lbl" style="text-align:center">1. Wi‑Fi QR Code — наведите камеру любого телефона для автоподключения:</div>
@@ -1228,6 +1231,10 @@ const SERVER_STYLES = [
   ['nexora_media', 'Nexora Media Hub (Витрина с миниатюрами)'],
   ['classic', 'Классический проводник (Таблица файлов)']
 ];
+const LOGIN_STYLES = [
+  ['classic', 'Nexora Media (Тёмно-оранжевый стиль)'],
+  ['glass', 'Night Forest Glass (Синее стекло)']
+];
 const ORIENTATIONS = [
   ['sensor', 'Автоповорот (Датчик)'],
   ['portrait', 'Портретная фиксация'],
@@ -1259,7 +1266,7 @@ function copyText(t){
 function openExternal(u){ if (hasB('openExternal')) callB('openExternal', u); else window.open(u,'_blank'); }
 
 function getShare(){
-  if (PREVIEW) return { running:false, url:'', port:8080, error:'', authRequired:false, username:'admin', password:'1234', folder:'all', serverStyle:'nexora_media', wifi:{} };
+  if (PREVIEW) return { running:false, url:'', port:8080, error:'', authRequired:false, username:'admin', password:'1234', folder:'all', serverStyle:'nexora_media', loginStyle:'classic', wifi:{} };
   try { return JSON.parse(callB('shareGetState') || '{}'); } catch(e){ return {}; }
 }
 function shareAct(fn, ...args){
@@ -1270,6 +1277,8 @@ $('l-folders').innerHTML = FOLDERS.map((f,i)=>`<div class="card item" style="--i
 document.querySelectorAll('#l-folders .card').forEach(c=>c.addEventListener('click',()=>shareAct('shareSetConfig','folder',c.dataset.f)));
 $('l-server-styles').innerHTML = SERVER_STYLES.map((s,i)=>`<div class="card item" style="--i:${10+i}" data-st="${s[0]}"><div class="body"><div class="t" style="white-space:normal;font-size:calc(28*var(--u))">${esc(s[1])}</div></div><div class="rd">${ic('check')}</div></div>`).join('');
 document.querySelectorAll('#l-server-styles .card').forEach(c=>c.addEventListener('click',()=>shareAct('shareSetConfig','server_style',c.dataset.st)));
+$('l-login-styles').innerHTML = LOGIN_STYLES.map((s,i)=>`<div class="card item" style="--i:${12+i}" data-lst="${s[0]}"><div class="body"><div class="t" style="white-space:normal;font-size:calc(28*var(--u))">${esc(s[1])}</div></div><div class="rd">${ic('check')}</div></div>`).join('');
+document.querySelectorAll('#l-login-styles .card').forEach(c=>c.addEventListener('click',()=>shareAct('shareSetConfig','login_style',c.dataset.lst)));
 
 function renderShare(){
   const s = getShare(), w = s.wifi || {};
@@ -1289,6 +1298,7 @@ function renderShare(){
     : `Админ: ${s.adminUsername || 'admin'} (пароль изменён)`;
   document.querySelectorAll('#l-folders .card').forEach(c=>c.classList.toggle('sel', c.dataset.f === s.folder));
   document.querySelectorAll('#l-server-styles .card').forEach(c=>c.classList.toggle('sel', c.dataset.st === (s.serverStyle || 'nexora_media')));
+  document.querySelectorAll('#l-login-styles .card').forEach(c=>c.classList.toggle('sel', c.dataset.lst === (s.loginStyle || 'classic')));
   setSw(document.querySelector('[data-set="open_in_app_browser"]'), !!set.open_in_app_browser);
   setSw($('sw-wifi'), w.enabled);
   $('wf-status').textContent = w.status || 'Прямое подключение по QR с паролем от Wi‑Fi Direct';

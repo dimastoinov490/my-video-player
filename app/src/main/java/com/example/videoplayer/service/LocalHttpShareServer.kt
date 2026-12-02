@@ -4111,17 +4111,28 @@ object LocalHttpShareServer {
         isHead: Boolean,
         needDevCookie: String? = null
     ) {
+        val loginStyle = HttpServerConfig.getLoginStyle(context)
+        val loginAssetPath = if (loginStyle == HttpServerConfig.LOGIN_STYLE_GLASS) {
+            "web/login_glass.html"
+        } else {
+            "web/login.html"
+        }
         val rawHtml = try {
-            context.assets.open("web/login.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            context.assets.open(loginAssetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
         } catch (e: Exception) {
-            Log.e(TAG, "Failed reading web/login.html from assets", e)
-            null
+            Log.e(TAG, "Failed reading $loginAssetPath from assets", e)
+            try {
+                context.assets.open("web/login.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            } catch (_: Exception) {
+                null
+            }
         }
 
         val html = rawHtml ?: fallbackLoginHtml()
         val data = html.toByteArray(Charsets.UTF_8)
         val sb = StringBuilder("HTTP/1.1 200 OK\r\n")
             .append("Content-Type: text/html; charset=UTF-8\r\n")
+            .append("Cache-Control: no-store\r\n")
             .append("Content-Length: ${data.size}\r\n")
         if (needDevCookie != null) {
             sb.append("Set-Cookie: nx_dev=$needDevCookie; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly\r\n")
@@ -4667,6 +4678,7 @@ object LocalHttpShareServer {
         val webAssets = listOf(
             "web/index.html",
             "web/login.html",
+            "web/login_glass.html",
             "web/nexora_media/index.html",
             "web/nexora_media/style.css",
             "web/nexora_media/stage.css",

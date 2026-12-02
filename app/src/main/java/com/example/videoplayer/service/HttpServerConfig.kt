@@ -266,6 +266,20 @@ object HttpServerConfig {
         getPrefs(context).edit().putString(KEY_SERVER_STYLE, normalized).apply()
     }
 
+    private const val KEY_LOGIN_STYLE = "login_style"
+    const val LOGIN_STYLE_CLASSIC = "classic"
+    const val LOGIN_STYLE_GLASS = "glass"
+
+    fun getLoginStyle(context: Context): String {
+        val raw = getPrefs(context).getString(KEY_LOGIN_STYLE, LOGIN_STYLE_CLASSIC)
+        return if (raw == LOGIN_STYLE_GLASS) LOGIN_STYLE_GLASS else LOGIN_STYLE_CLASSIC
+    }
+
+    fun setLoginStyle(context: Context, style: String) {
+        val normalized = if (style == LOGIN_STYLE_GLASS) LOGIN_STYLE_GLASS else LOGIN_STYLE_CLASSIC
+        getPrefs(context).edit().putString(KEY_LOGIN_STYLE, normalized).apply()
+    }
+
     fun getFolderDirectory(context: Context, folder: HttpBroadcastFolder): File? {
         return when (folder) {
             HttpBroadcastFolder.ALL -> null
