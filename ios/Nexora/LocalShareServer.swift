@@ -33,6 +33,12 @@ final class ShareServerSettings: ObservableObject {
     @Published var password: String {
         didSet { defaults.set(password, forKey: "nexora.share.pass") }
     }
+    @Published var serverStyle: String {
+        didSet { defaults.set(serverStyle, forKey: "nexora.share.serverStyle") }
+    }
+    @Published var loginStyle: String {
+        didSet { defaults.set(loginStyle, forKey: "nexora.share.loginStyle") }
+    }
 
     private init() {
         let d = UserDefaults.standard
@@ -43,6 +49,8 @@ final class ShareServerSettings: ObservableObject {
         adminPassword = d.string(forKey: "nexora.share.adminPass") ?? "admin"
         username = d.string(forKey: "nexora.share.user") ?? "admin"
         password = d.string(forKey: "nexora.share.pass") ?? "1234"
+        serverStyle = d.string(forKey: "nexora.share.serverStyle") ?? "nexora"
+        loginStyle = d.string(forKey: "nexora.share.loginStyle") ?? "classic"
     }
 }
 
@@ -991,7 +999,8 @@ final class LocalShareServer: ObservableObject {
     // MARK: Страницы и данные
 
     private func indexPage(auth: AuthInfo, needDevCookie: String?) -> HTTPResponse {
-        guard let raw = LocalShareServer.webAssetData("index", "html"),
+        let asset = settings.serverStyle == "classic" ? "index_classic" : "index"
+        guard let raw = LocalShareServer.webAssetData(asset, "html"),
               let html = String(data: raw, encoding: .utf8) else {
             return .data(status: 500, contentType: "text/plain; charset=UTF-8", body: Data("Web interface not found".utf8), headers: devHeaders(needDevCookie))
         }
@@ -1007,7 +1016,8 @@ final class LocalShareServer: ObservableObject {
     }
 
     private func loginPage(needDevCookie: String?) -> HTTPResponse {
-        if let raw = LocalShareServer.webAssetData("login", "html") {
+        let asset = settings.loginStyle == "glass" ? "login_glass" : "login"
+        if let raw = LocalShareServer.webAssetData(asset, "html") {
             return .data(status: 200, contentType: "text/html; charset=UTF-8", body: raw, headers: [("Cache-Control", "no-store")] + devHeaders(needDevCookie))
         }
         let html = "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nexora Media — Вход</title></head><body style=\"background:#070403;color:#fff;font-family:sans-serif;text-align:center;padding:50px;\"><h1 style=\"color:#ff8a00;\">Nexora Media</h1><p>Вход в медиа-сервер</p></body></html>"

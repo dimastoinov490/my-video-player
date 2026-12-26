@@ -193,11 +193,36 @@ struct ServerView: View {
 
             Divider().background(AppTheme.border).padding(.leading, 16)
 
+            styleRow(title: "Оформление сервера", left: "Классика", right: "Nexora Media",
+                     selection: Binding(get: { settings.serverStyle == "classic" ? 0 : 1 }, set: { settings.serverStyle = $0 == 0 ? "classic" : "nexora" }))
+
+            Divider().background(AppTheme.border).padding(.leading, 16)
+
+            styleRow(title: "Страница входа", left: "Классика", right: "Стекло",
+                     selection: Binding(get: { settings.loginStyle == "glass" ? 1 : 0 }, set: { settings.loginStyle = $0 == 1 ? "glass" : "classic" }))
+
+            Divider().background(AppTheme.border).padding(.leading, 16)
+
             credentialFields
         }
         .background(AppTheme.card)
         .clipShape(RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).stroke(AppTheme.border, lineWidth: 1))
+    }
+
+    private func styleRow(title: String, left: String, right: String, selection: Binding<Int>) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(.white)
+            Picker(title, selection: selection) {
+                Text(left).tag(0)
+                Text(right).tag(1)
+            }
+            .pickerStyle(.segmented)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
     }
 
     private var credentialFields: some View {
