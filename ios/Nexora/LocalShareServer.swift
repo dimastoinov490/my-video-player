@@ -835,7 +835,7 @@ final class LocalShareServer: ObservableObject {
         if !store.isScheduleAllowed(credLimits.1) {
             return jsonResponse(["error": "schedule_blocked"], status: 403, devCookie: needDevCookie)
         }
-        if credLimits.0 > 0 && store.usedToday(cred.id) >= Double(credLimits.0 * 60) {
+        if credLimits.0 > 0 && store.usedToday(accountId: cred.id) >= Double(credLimits.0 * 60) {
             return jsonResponse(["error": "time_limit"], status: 403, devCookie: needDevCookie)
         }
 
