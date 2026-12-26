@@ -211,7 +211,7 @@ struct LibraryView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(AppTheme.grayText)
-            TextField("", text: $search, prompt: Text("Поиск по папке…").foregroundStyle(AppTheme.grayText))
+            TextField("", text: $search, prompt: Text("Поиск по папке…").foregroundColor(AppTheme.grayText))
                 .foregroundStyle(.white)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
