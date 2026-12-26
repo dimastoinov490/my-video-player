@@ -458,7 +458,7 @@ final class LocalShareServer: ObservableObject {
 
     // MARK: HTTP маршрутизация
 
-    func route(_ req: HTTPRequest) -> HTTPResponse {
+    fileprivate func route(_ req: HTTPRequest) -> HTTPResponse {
         let method = req.method
         let path = req.path.removingPercentEncoding ?? req.path
 
